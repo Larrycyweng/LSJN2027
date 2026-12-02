@@ -1480,5 +1480,25 @@
     "notes": "",
     "created_at": "2026-12-01T21:36:20.284Z",
     "updated_at": "2026-12-01T21:36:20.284Z"
+  },
+  {
+    "session_id": "S-20261201-01",
+    "session_date": "2026-12-01",
+    "week_label": "第11週",
+    "phase": "第二階段",
+    "mode": "測驗",
+    "effective_minutes": 50,
+    "material_source": "LSAT Lab",
+    "lr_minutes": null,
+    "rc_minutes": null,
+    "review_minutes": null,
+    "focus_skill": "",
+    "completion": "",
+    "attention": "",
+    "fatigue": "",
+    "sleep_hours": null,
+    "notes": "",
+    "created_at": "2026-12-02T08:07:25.689Z",
+    "updated_at": "2026-12-02T08:07:25.689Z"
   }
 ]
