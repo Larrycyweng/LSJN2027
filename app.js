@@ -10,7 +10,7 @@ const ID_KEY = {sessions:'session_id', attempts:'attempt_id', exposure:'pt_id',
 const LS_LOCAL = 'lsjn.local.v1';
 const SIG_EDIT_FIELDS = ['error_type','trigger_signal','why_attractive','corrective_action','attraction','scope','notes','stage','signature_status','evidence_count','last_seen'];
 const LS_GH = 'lsjn.gh.v1';
-const APP_VERSION = '0.5.4';
+const APP_VERSION = '0.5.5';
 
 const S = { settings:null, data:{}, dirty:new Set(), remoteOk:false, gh:null, syncing:false };
 const LS_LASTSYNC = 'lsjn.lastsync.v1';
@@ -47,7 +47,18 @@ function phaseFor(date){
 }
 function weekIndex(date){ return Math.floor(dateDiffDays(S.settings.plan_start, date)/7); }
 function weekLabel(date){ const w=weekIndex(date); return w<=0 ? '起始週' : `第${w}週`; }
-function weekRange(date){ const w=Math.max(0,weekIndex(date)); const s=addDays(S.settings.plan_start, w*7); return [s, addDays(s,6)]; }
+function weekPlan(date){ return (S.settings.week_plan||[]).find(p=>p.week===weekIndex(date)); }
+function weekBudget(date){ return weekPlan(date)?.hours ?? phaseFor(date).weekly_hours; }
+function weekRange(date){
+  const p=weekPlan(date);
+  if(p && date<=p.end) return [p.start,p.end];
+  const start=addDays(S.settings.plan_start, Math.max(0,weekIndex(date))*7);
+  return [start,addDays(start,6)];
+}
+function dueLabel(today,cp){
+  const days=dateDiffDays(today,cp.review_date);
+  return days<0 ? '逾期 '+(-days)+' 天，待決定' : days===0 ? '今日' : days+' 天後';
+}
 function nextCheckpoint(){ return (S.data.checkpoints||[]).slice().sort((a,b)=>a.review_date<b.review_date?-1:1).find(c=>c.checkpoint_status!=='已完成'); }
 
 /* ---------- derived per-record ---------- */
@@ -312,8 +323,27 @@ function onSessionSubmit(e){
 function todayTask(t){
   const z=(S.settings.week_zero||[]).find(d=>d.date===t);
   if(z) return {title:`今日任務　${z.mode}`, body:z.task};
-  const w=weekIndex(t); const wp=(S.settings.week_plan||[]).find(x=>x.week===w);
+  const w=weekIndex(t); const wp=weekPlan(t);
   const dow=new Date(t+'T12:00:00Z').getUTCDay();
+  const r=S.settings.weekly_routine;
+  if(r && t>=r.start){
+    if(t>S.settings.test_window_end) return {title:'今日任務', body:'本期讀書計畫已結束。'};
+    if(dow===6) return {title:'今日任務　休息', body:'週六家庭日，不安排練習或行政工作。'};
+    if(wp){
+      const title='今日任務　第'+w+'週　'+wp.focus;
+      const special=wp.days?.[t];
+      if(special) return {title,body:special};
+      if(phaseFor(t).key==='考前減量'){
+        const session=dow===0?'15:00 短暖身，免完整模考。':'短時練習，完成後休息。';
+        return {title,body:session+'\n'+wp.work};
+      }
+      const slots=dow===0 ? [r.sunday,r.review] : [
+        t<=r.morning_trial_end ? r.morning : '',r.noon,
+        r.evening.replace('{subject}',r.subjects[dow]),r.review
+      ];
+      return {title,body:[...slots.filter(Boolean),'本週重點：'+wp.work].join('\n')};
+    }
+  }
   if(wp && wp.days && wp.days[t]) return {title:`今日任務　第${w}週　${wp.focus}`, body:wp.days[t]+`\n本週要求：${wp.work}`};
   if(dow===6) return {title:'今日任務　休息', body:'週六為固定休息日。無讀書與行政工作。'};
   if(!wp) return {title:'今日任務', body: t<S.settings.plan_start? '計畫尚未開始。Day 1 是 2026-09-13。':'此週無排定內容。請查讀書計畫。'};
@@ -379,13 +409,13 @@ function renderPlan(){
   const totalMin=S.data.sessions.reduce((a,x)=>a+(x.effective_minutes||0),0);
   $('#plan-note').textContent=`已完成 ${nd} / ${doable.length} 項排程　累計有效 ${fmtMin(totalMin)} / ${S.settings.total_plan_hours} 小時（${Math.round(100*totalMin/60/S.settings.total_plan_hours)}%）`;
   const groups=[]; items.forEach(i=>{ let g=groups.find(x=>x.name===i.group); if(!g){ g={name:i.group,items:[]}; groups.push(g); } g.items.push(i); });
-  const t=todayLA(); const curGroup=(()=>{ const ph=phaseFor(t).key; const map={'起始週':'起始週','第一階段':'第一階段','第二階段':'第二階段','第三階段':'第三階段','考前減量':'最後兩週'}; return map[ph]||''; })();
+  const t=todayLA(); const curGroup=(()=>{ const ph=phaseFor(t).key; const map={'起始週':'起始週','第一階段':'第一階段','第二階段':'第二階段','第三階段':'第三階段','考前減量':'減量與應考'}; return map[ph]||''; })();
   const hoursFor=i=>{ let from,to; if(i.kind==='day'){ const md=i.id.slice(3); const y= md<'0201'? '2027':'2026'; from=to=`${y}-${md.slice(0,2)}-${md.slice(2)}`; }
-    else if(i.kind==='week'){ const w=Number(i.id.slice(1)); from=addDays(S.settings.plan_start,w*7); to=addDays(from,6); } else return null;
+    else if(i.kind==='week'){ const w=Number(i.id.slice(1)); [from,to]=weekRange(addDays(S.settings.plan_start,w*7)); } else return null;
     const m=S.data.sessions.filter(x=>x.session_date>=from&&x.session_date<=to).reduce((a,x)=>a+(x.effective_minutes||0),0);
-    const target=i.kind==='week'? phaseFor(from).weekly_hours : null;
+    const target=i.kind==='week'? weekBudget(from) : null;
     const cum=i.kind==='week'? S.data.sessions.filter(x=>x.session_date<=to).reduce((a,x)=>a+(x.effective_minutes||0),0) : null;
-    const cumTarget=i.kind==='week'? (()=>{ let h=0; for(let w=0;w<=Number(i.id.slice(1));w++){ const f=addDays(S.settings.plan_start,w*7); h+=phaseFor(f).weekly_hours; } return h; })() : null;
+    const cumTarget=i.kind==='week'? (()=>{ let h=0; for(let w=0;w<=Number(i.id.slice(1));w++){ const f=addDays(S.settings.plan_start,w*7); h+=weekBudget(f); } return h; })() : null;
     return {m,target,cum,cumTarget}; };
   $('#plan-groups').innerHTML=groups.map(g=>{ const gd=g.items.filter(i=>i.kind!=='checkpoint'); const gn=gd.filter(i=>isDone(i.id)).length;
     return `<details class="grp" ${g.name.startsWith(curGroup)?'open':''}><summary>${esc(g.name)} <span class="pgr">${gn}/${gd.length}</span></summary>
@@ -484,25 +514,25 @@ function wbApply(){
 /* ---------- render ---------- */
 function renderHeader(){
   const t=todayLA(), ph=phaseFor(t), cp=nextCheckpoint();
-  $('#hdr-sub').textContent=`${t}　${ph.key}`+(weekLabel(t)!==ph.key?`　${weekLabel(t)}`:'')+(cp?`　距 ${cp.checkpoint_id} ${dateDiffDays(t,cp.review_date)} 天`:'');
+  $('#hdr-sub').textContent=`${t}　${ph.key}`+(weekLabel(t)!==ph.key?`　${weekLabel(t)}`:'')+(cp?`　${cp.checkpoint_id} ${dueLabel(t,cp)}`:'');
 }
 function renderToday(){
   const t=todayLA(), ph=phaseFor(t), [ws,we]=weekRange(t), cp=nextCheckpoint();
   const tk=todayTask(t); $('#task-title').textContent=tk.title;
   $('#task-body').innerHTML=esc(tk.body).replace(/\n/g,'<br>');
   const wk=S.data.sessions.filter(s=>s.session_date>=ws&&s.session_date<=we);
-  const mins=wk.reduce((a,s)=>a+(s.effective_minutes||0),0), budget=ph.weekly_hours;
+  const mins=wk.reduce((a,s)=>a+(s.effective_minutes||0),0), budget=weekBudget(t);
   const todaySessions=S.data.sessions.filter(s=>s.session_date===t);
   const tmins=todaySessions.reduce((a,s)=>a+(s.effective_minutes||0),0);
   const total=S.data.sessions.reduce((a,s)=>a+(s.effective_minutes||0),0);
   const dn=['日','一','二','三','四','五','六'];
   const daily=Array.from({length:7},(_,i)=>{ const d=addDays(ws,i); const m=S.data.sessions.filter(x=>x.session_date===d).reduce((a,x)=>a+(x.effective_minutes||0),0); return {d,m,isToday:d===t}; });
   $('#today-ledger').innerHTML=`
-    <tr><td>${ph.key}${weekLabel(t)!==ph.key?`　${weekLabel(t)}`:''}（${ws.slice(5)} 至 ${we.slice(5)}）<br><span class="small">本階段預算 ${budget} 小時／週</span></td><td><span class="big">${fmtMin(mins)}</span> / ${budget} 小時</td></tr>
+    <tr><td>${ph.key}${weekLabel(t)!==ph.key?`　${weekLabel(t)}`:''}（${ws.slice(5)} 至 ${we.slice(5)}）<br><span class="small">本週預算 ${budget} 小時</span></td><td><span class="big">${fmtMin(mins)}</span> / ${budget} 小時</td></tr>
     <tr><td colspan="2"><div class="days">${daily.map(x=>`<div class="${x.isToday?'today':''}${x.m?' has':''}"><span>${dn[new Date(x.d+'T12:00:00Z').getUTCDay()]}</span><b>${x.m? (x.m>=60? (x.m/60).toFixed(1)+'h' : x.m+'m') : '–'}</b></div>`).join('')}</div></td></tr>
     <tr><td>今日</td><td>${todaySessions.length} 筆，${fmtMin(tmins)} 小時</td></tr>
     <tr><td>累計有效小時</td><td>${fmtMin(total)} / ${S.settings.total_plan_hours}</td></tr>
-    <tr><td>下一個檢查點</td><td>${cp? `${cp.checkpoint_id}　${cp.review_date}`:'無'}</td></tr>`;
+    <tr><td>待決檢查點</td><td>${cp? `${cp.checkpoint_id}　${cp.review_date}`:'無'}</td></tr>`;
   $('#week-bar').style.width=Math.min(100, budget? 100*mins/60/budget:0)+'%';
   $('#week-note').textContent = mins/60 < budget ? `本週（${ws.slice(5).replace('-','/')}–${we.slice(5).replace('-','/')}）尚差 ${(budget-mins/60).toFixed(1)} 小時達到 ${budget} 小時預算。` : '本週已達預算；若檢查點未達標，先改方法，不加時數。';
 
@@ -526,7 +556,9 @@ function renderAttempts(){
 function renderCheckpoints(){
   const t=todayLA(), cp=nextCheckpoint();
   $('#cp-list').innerHTML=S.data.checkpoints.map(c=>`<li><div class="t"><span>${esc(c.checkpoint_id)}　${esc(c.gate)}</span><span>${esc(c.review_date)}　<span class="tag ${c.checkpoint_status==='已完成'?'ok':''}">${esc(c.checkpoint_status)}</span></span></div><div class="m">${esc(c.checkpoint_decision||'尚無決定')}${c.evidence_summary?`　${esc(c.evidence_summary)}`:''}</div></li>`).join('');
-  $('#cp-decide').innerHTML= cp? `<div class="hint" style="margin-top:10px">下一個：${esc(cp.checkpoint_id)}（${esc(cp.review_date)}，${dateDiffDays(t,cp.review_date)} 天後）。決定由你在課程檢視證據後於此作成。</div>
+  const note=cp && !cp.checkpoint_decision && S.settings.checkpoint_notes?.[cp.checkpoint_id];
+  $('#cp-decide').innerHTML= cp? `<div class="hint" style="margin-top:10px">待決：${esc(cp.checkpoint_id)}（${esc(cp.review_date)}，${dueLabel(t,cp)}）。請先檢視證據再作決定。</div>
+    ${note?'<div class="hint">'+esc(note)+'</div>':''}
     <form id="f-cp">
       <label class="f"><span class="l">決定</span><div class="seg" data-seg="checkpoint_decision" data-opt="checkpoint_decision" data-clearable="1"></div></label>
       <label class="f"><span class="l">證據摘要（可由寫回包建議文字貼入）</span><textarea name="evidence_summary">${esc(cp.evidence_summary||'')}</textarea></label>
