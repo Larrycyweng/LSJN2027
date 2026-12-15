@@ -60,7 +60,7 @@
     "checkpoint_id": "CP4",
     "review_date": "2027-03-20",
     "gate": "正式就緒（4/8 應考）",
-    "core_question": "是否已驗證穩定達到170分以上？",
+    "core_question": "最近連續三套未曾接觸的完整官方 PT，在正式條件下是否每套均達 173 分以上？目標為 175 分以上。",
     "required_evidence": "連續三套先前未接觸的官方完整測驗，並採正式條件。",
     "threshold": "每套至少173分，理由穩健，沒有重要未完成題目，也不依賴幸運猜對。",
     "checkpoint_status": "已排定",
@@ -68,6 +68,6 @@
     "decision_date": "",
     "evidence_summary": "",
     "repair_action": "未就緒則評估改考 2027 年 6 月場次；4 月是否應考由使用者決定。",
-    "updated_at": "2026-09-20T20:00:00Z"
+    "updated_at": "2026-12-15T07:29:40Z"
   }
 ]
