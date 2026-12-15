@@ -1640,5 +1640,26 @@
     "notes": "",
     "created_at": "2026-12-14T07:12:30.098Z",
     "updated_at": "2026-12-14T07:12:30.098Z"
+  },
+  {
+    "session_id": "S-20261214-01",
+    "week_label": "第13週",
+    "phase": "第二階段",
+    "material_source": "既有教材及AI原創練習",
+    "lr_minutes": null,
+    "rc_minutes": null,
+    "review_minutes": null,
+    "focus_skill": "LR與RC觀念調用、必要假設、量詞否定、反常現象及英文題幹辨認",
+    "completion": "是",
+    "attention": "",
+    "fatigue": "",
+    "sleep_hours": null,
+    "notes": "使用者確認12/14全日學習時間合併取整數70分鐘，僅記一筆。包含午間Review、晚間五題原創混合LR Drill及錯題Review，已排除電話中斷20分鐘、技術問題及考期討論。午間檢討12/13六題初答，涵蓋比例與數量、條件邏輯、NA與SA、Most否定、反常現象及RC文章目的。晚間Q1 B高信心，比例與數量推理合理。Q2 C高信心，主動使用逆否推理。Q3 C低信心、A高信心，未自主辨認NA題型，經引導排除A，自行否定C並建立有效數字反例。D未限定net increase，原創題存在措辭瑕疵，不計正誤。Q4 E正確，平均收入與總收入的表面矛盾造成約2分鐘停滯。Q5 B高信心錯誤，忽略failed to adopt及量詞邊界。NA/SA題幹辨認2/3自主正確，presupposes查字典後正確。英文數量關係即時原創移轉4/4。原創題不估算正式分數，尚未完成延遲及官方驗證。",
+    "session_date": "2026-12-14",
+    "mode": "複習",
+    "effective_minutes": 70,
+    "client_request_id": "01-20261214-consolidated-learning-s1",
+    "created_at": "2026-12-15T07:18:51.030Z",
+    "updated_at": "2026-12-15T07:18:51.030Z"
   }
 ]
