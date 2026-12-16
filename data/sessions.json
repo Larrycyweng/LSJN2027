@@ -1661,5 +1661,26 @@
     "client_request_id": "01-20261214-consolidated-learning-s1",
     "created_at": "2026-12-15T07:18:51.030Z",
     "updated_at": "2026-12-15T07:18:51.030Z"
+  },
+  {
+    "session_id": "S-20261215-01",
+    "week_label": "第13週",
+    "phase": "第二階段",
+    "material_source": "既有大綱及 AI 原創題",
+    "lr_minutes": null,
+    "rc_minutes": null,
+    "review_minutes": null,
+    "focus_skill": "LR 相容性、EXCEPT 與量詞否定，RC 主旨與寫作目的",
+    "completion": "是",
+    "attention": "",
+    "fatigue": "",
+    "sleep_hours": null,
+    "notes": "Drill／Review 合併登錄。晨午合計30分，晚間確認共50分，含初答12分（LR 5、RC 7）、盲審8分及訂正與移轉30分。晨間完成五題，Q4 高信心誤將 applied 改為 did not apply，訂正為 At least half applied。午間 RC 主旨漏掉作者對兩方的保留。晚間 Q1–Q7 初答 B/A/D/D/A/C/E，盲審 Q1 B→E、Q3 D→B 改對，Q4 D→B 改錯，Q2 維持 A。RC Q3–Q7 初答4/5。Q8 Maria 兩問均維持刪／選，第二問未指出使選項為假的情境。原創題不計正式成績。",
+    "session_date": "2026-12-15",
+    "mode": "複習",
+    "effective_minutes": 80,
+    "client_request_id": "03-20261215-s31",
+    "created_at": "2026-12-16T07:47:45.215Z",
+    "updated_at": "2026-12-16T07:47:45.215Z"
   }
 ]
