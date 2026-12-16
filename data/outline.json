@@ -20104,6 +20104,40 @@
         "type": "p",
         "text": "先確認哪些前提保證這項關係；不能只因選項語氣較弱，就認定它必然成立。",
         "label": "檢查"
+      },
+      {
+        "type": "p",
+        "label": "量詞否定",
+        "text": "先固定母群，否定整個命題。Some 表示至少一個，容許全部。以下左為原命題，右為邏輯否定。"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "All A are B ｜ Some A are not B",
+          "Some A are B ｜ No A are B",
+          "Some A are not B ｜ All A are B",
+          "No A are B ｜ Some A are B"
+        ]
+      },
+      {
+        "type": "p",
+        "label": "半數邊界",
+        "text": "固定母群與述語，只改比例範圍。恰好一半必須落在原命題與否定命題其中一邊。"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Most / more than half（> 50%）｜ at most half / no more than half（≤ 50%）",
+          "At least half / no less than half（≥ 50%）｜ less than half / fewer than half（< 50%）",
+          "Less than half / fewer than half（< 50%）｜ at least half（≥ 50%）",
+          "At most half / no more than half（≤ 50%）｜ more than half（> 50%）",
+          "Exactly half（= 50%）｜ less than half or more than half（≠ 50%）"
+        ]
+      },
+      {
+        "type": "p",
+        "label": "檢查",
+        "text": "Fewer than half applied 的否定為 At least half applied。保留 applied，避免同時改動量詞與述語。"
       }
     ],
     "source_refs": [
@@ -20118,9 +20152,58 @@
     ],
     "status": "草稿",
     "protected": false,
-    "revisions": [],
+    "revisions": [
+      {
+        "date": "2026-12-15",
+        "by": "tutor",
+        "summary": "家教更新 01-20261215-o33",
+        "before": {
+          "title": "量詞與數值推論（Quantified / Mathematical Inferences）",
+          "summary": "檢查量詞所保證的集合關係，以及不等式、平均值和比例的必然結果。",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Some、Most、All、Few，以及百分比、平均值、不等式等資訊，可能保證集合重疊、群體大小或數值關係。保留原句的母群、量詞與範圍。",
+              "label": "辨識"
+            },
+            {
+              "type": "p",
+              "text": "教材列出的四種量詞組合：",
+              "label": "集合推論"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Most A's are B + Most A's are C → Some B are C。兩個 most 必須談同一母群 A。",
+                "All A's are B + Some A's are C → Some B are C。",
+                "Most A's are B + All B's are C → Most A's are C。",
+                "Most A's are B + Most B's are not A → More B's than A's。"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "數值例子逐項核對：",
+              "label": "數值推論"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "不等式：x > y 且 y > z → x > z。",
+                "平均值：整體平均為 160；若整體由兩個非空子群組成，其中一群平均為 152，另一群平均便須高於 160。",
+                "比例：目前租金高於五年前，而租金占薪資的比例相同，因此目前薪資也必須高於五年前。"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "先確認哪些前提保證這項關係；不能只因選項語氣較弱，就認定它必然成立。",
+              "label": "檢查"
+            }
+          ]
+        }
+      }
+    ],
     "client_request_id": "00-20261004-inf-v2-05",
-    "updated_at": "2026-10-05T05:04:08.470Z",
+    "updated_at": "2026-12-16T07:47:45.258Z",
     "updated_by": "tutor"
   },
   {
@@ -20171,31 +20254,31 @@
     "summary": "題文全部為真時，正解不能為假；能提出符合題文卻使選項為假的情況，就排除。",
     "blocks": [
       {
-        "type": "p",
         "label": "辨識",
-        "text": "題問要求由題文資訊推出必然成立的內容。線索：must be true、properly inferred、follows logically；can be inferred、can be concluded 等仍須依完整問句確認門檻。"
+        "text": "題問要求由題文資訊推出必然成立的內容。線索：must be true、properly inferred、follows logically；can be inferred、can be concluded 等仍須依完整問句確認門檻。",
+        "type": "p"
       },
       {
-        "type": "p",
         "label": "規則",
-        "text": "R1 接受題文給定資訊為真，逐項問：「題文全部成立時，這個選項還有可能是假嗎？」只要能提出一種符合題文卻使選項為假的情況，就未達必然為真的門檻。"
+        "text": "R1 接受題文給定資訊為真，逐項問：「題文全部成立時，這個選項還有可能是假嗎？」只要能提出一種符合題文卻使選項為假的情況，就未達必然為真的門檻。",
+        "type": "p"
       },
       {
-        "type": "p",
-        "text": "R2 必然性作用於整個命題，不表示命題中的事件必然發生。題文若保證「某結果可能發生」，使用 can result in 的命題也可必然為真；不能只因看到 can 就排除。"
+        "text": "R2 必然性作用於整個命題，不表示命題中的事件必然發生。題文若保證「某結果可能發生」，使用 can result in 的命題也可必然為真；不能只因看到 can 就排除。",
+        "type": "p"
       },
       {
-        "type": "p",
         "label": "陷阱",
-        "text": "T1 僅與題文相容、較合理或較受支持，仍不足以保證為真。需要另加題文未提供的事實或關係才能成立的選項，應排除。"
+        "text": "T1 僅與題文相容、較合理或較受支持，仍不足以保證為真。需要另加題文未提供的事實或關係才能成立的選項，應排除。",
+        "type": "p"
       },
       {
-        "type": "p",
-        "text": "T2 Must be true EXCEPT ＝ Could be false（可能為假）。問：「題文全部成立時，這個選項還可能是假的嗎？」能舉出一個反例 → 選。題文保證選項為真 → 刪。"
+        "text": "T2 Must be true EXCEPT ＝ Could be false（可能為假）。找反例。即使選項為假，題文是否仍可成立？可以 → 選。不可以 → 刪。",
+        "type": "p"
       },
       {
-        "type": "p",
-        "text": "條件串接、觸發規則與排除其他可能，見下方「條件推論」；集合重疊、群體大小、平均值與比例，見「量詞與數值推論」；三個影片例題見「官方例題檢核」。"
+        "text": "條件串接、觸發規則與排除其他可能，見下方「條件推論」；集合重疊、群體大小、平均值與比例，見「量詞與數值推論」；三個影片例題見「官方例題檢核」。",
+        "type": "p"
       }
     ],
     "source_refs": [
@@ -20252,10 +20335,48 @@
             }
           ]
         }
+      },
+      {
+        "date": "2026-12-15",
+        "by": "tutor",
+        "summary": "家教更新 01-20261215-o31",
+        "before": {
+          "title": "Must Be True（必然為真）",
+          "summary": "題文全部為真時，正解不能為假；能提出符合題文卻使選項為假的情況，就排除。",
+          "blocks": [
+            {
+              "type": "p",
+              "label": "辨識",
+              "text": "題問要求由題文資訊推出必然成立的內容。線索：must be true、properly inferred、follows logically；can be inferred、can be concluded 等仍須依完整問句確認門檻。"
+            },
+            {
+              "type": "p",
+              "label": "規則",
+              "text": "R1 接受題文給定資訊為真，逐項問：「題文全部成立時，這個選項還有可能是假嗎？」只要能提出一種符合題文卻使選項為假的情況，就未達必然為真的門檻。"
+            },
+            {
+              "type": "p",
+              "text": "R2 必然性作用於整個命題，不表示命題中的事件必然發生。題文若保證「某結果可能發生」，使用 can result in 的命題也可必然為真；不能只因看到 can 就排除。"
+            },
+            {
+              "type": "p",
+              "label": "陷阱",
+              "text": "T1 僅與題文相容、較合理或較受支持，仍不足以保證為真。需要另加題文未提供的事實或關係才能成立的選項，應排除。"
+            },
+            {
+              "type": "p",
+              "text": "T2 Must be true EXCEPT ＝ Could be false（可能為假）。問：「題文全部成立時，這個選項還可能是假的嗎？」能舉出一個反例 → 選。題文保證選項為真 → 刪。"
+            },
+            {
+              "type": "p",
+              "text": "條件串接、觸發規則與排除其他可能，見下方「條件推論」；集合重疊、群體大小、平均值與比例，見「量詞與數值推論」；三個影片例題見「官方例題檢核」。"
+            }
+          ]
+        }
       }
     ],
     "client_request_id": "00-20261004-inf-v5-03",
-    "updated_at": "2026-12-16T05:23:59.822Z",
+    "updated_at": "2026-12-16T07:47:45.240Z",
     "updated_by": "tutor"
   },
   {
@@ -20909,12 +21030,57 @@
             }
           ]
         }
+      },
+      {
+        "date": "2026-12-15",
+        "by": "tutor",
+        "summary": "家教提案（待確認）"
       }
     ],
     "client_request_id": "00-20261004-inf-v5-05",
-    "updated_at": "2026-12-16T05:25:38.393Z",
-    "updated_by": "user",
-    "proposals": []
+    "updated_at": "2026-12-16T07:47:45.250Z",
+    "updated_by": "tutor",
+    "proposals": [
+      {
+        "request_id": "01-20261215-o32",
+        "date": "2026-12-15",
+        "blocks": [
+          {
+            "label": "辨識",
+            "text": "題問要求找不能與題文同時為真的選項。線索：must be false、cannot be true、could be true EXCEPT；LEAST compatible、violates principle 仍須依完整問句確認，原則題按原則要求檢查行為。",
+            "type": "p"
+          },
+          {
+            "label": "規則",
+            "text": "R1 逐項問：「題文與這個選項能否同時成立？」只要能找到一種同時成立的情況，就不是必然為假；正解須與給定資訊或其必然結果衝突。",
+            "type": "p"
+          },
+          {
+            "text": "R2 兩種檢查形式：(1) Contradict a conditional; (2) Contradict an inference。條件 P → Q 的違反情況是 P 成立且 Q 不成立；只有非 Q，尚未確認 P，並不構成違反。",
+            "type": "p"
+          },
+          {
+            "text": "R3 Contradict a conditional：找適用條件已成立、行為卻不符合要求的案例 (Trigger happens, Outcome doesn't)。「應該如何做」不表示現實中的人必定遵守，須區分規範違反與事實矛盾。",
+            "type": "p"
+          },
+          {
+            "label": "陷阱",
+            "text": "T1 資訊不足、超出題文範圍或未獲支持，都不等於必然為假。逆命題、反命題雖不能由原條件推出，仍須核對其他資訊，才能判斷是否必然為假。",
+            "type": "p"
+          },
+          {
+            "text": "T2 Could be true EXCEPT ＝ Must be false（必然為假）。找矛盾。假設選項為真，題文是否仍可成立？可以 → 刪。不可以 → 選。",
+            "type": "p"
+          },
+          {
+            "label": "教材統計",
+            "text": "推理結構：條件邏輯（Conditional Logic）90%；比較（Comparison）5%；因果（Causation）5%。誘答：未受排除（Unopposed）38%；超出範圍（Out of Scope）25%；得到支持（Supported）21%；逆命題／反命題（Reversal／Negation）8%；程度太弱（Too Weak）8%。",
+            "type": "p"
+          }
+        ],
+        "source_refs": []
+      }
+    ]
   },
   {
     "section_id": "OL-058",
