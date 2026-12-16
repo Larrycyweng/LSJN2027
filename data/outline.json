@@ -20806,11 +20806,13 @@
     "blocks": [
       {
         "type": "p",
-        "text": "辨識: 題問要求找不能與題文同時為真的選項。線索：must be false、cannot be true、could be true EXCEPT；LEAST compatible、violates principle 仍須依完整問句確認，原則題按原則要求檢查行為。"
+        "label": "辨識",
+        "text": "題問要求找不能與題文同時為真的選項。線索：must be false、cannot be true、could be true EXCEPT；LEAST compatible、violates principle 仍須依完整問句確認，原則題按原則要求檢查行為。"
       },
       {
         "type": "p",
-        "text": "規則: R1 逐項問：「題文與這個選項能否同時成立？」只要能找到一種同時成立的情況，就不是必然為假；正解須與給定資訊或其必然結果衝突。"
+        "label": "規則",
+        "text": "R1 逐項問：「題文與這個選項能否同時成立？」只要能找到一種同時成立的情況，就不是必然為假；正解須與給定資訊或其必然結果衝突。"
       },
       {
         "type": "p",
@@ -20822,15 +20824,17 @@
       },
       {
         "type": "p",
-        "text": "陷阱: T1 資訊不足、超出題文範圍或未獲支持，都不等於必然為假。逆命題、反命題雖不能由原條件推出，仍須核對其他資訊，才能判斷是否必然為假。"
+        "label": "陷阱",
+        "text": "T1 資訊不足、超出題文範圍或未獲支持，都不等於必然為假。逆命題、反命題雖不能由原條件推出，仍須核對其他資訊，才能判斷是否必然為假。"
       },
       {
         "type": "p",
-        "text": "T2 could be true EXCEPT：必然為真的選項也屬於可以為真，應排除；仍可能為真的選項亦排除，留下不可能為真的一項。"
+        "text": "T2 Could be true EXCEPT ＝ Must be false（必然為假）。問：「這個選項能和題文同時成立嗎？」能舉出一種同時成立的情況 → 刪。與題文矛盾，無法同時成立 → 選。"
       },
       {
         "type": "p",
-        "text": "教材統計: 推理結構：條件邏輯（Conditional Logic）90%；比較（Comparison）5%；因果（Causation）5%。誘答：未受排除（Unopposed）38%；超出範圍（Out of Scope）25%；得到支持（Supported）21%；逆命題／反命題（Reversal／Negation）8%；程度太弱（Too Weak）8%。"
+        "label": "教材統計",
+        "text": "推理結構：條件邏輯（Conditional Logic）90%；比較（Comparison）5%；因果（Causation）5%。誘答：未受排除（Unopposed）38%；超出範圍（Out of Scope）25%；得到支持（Supported）21%；逆命題／反命題（Reversal／Negation）8%；程度太弱（Too Weak）8%。"
       }
     ],
     "source_refs": [
@@ -20853,6 +20857,10 @@
       {
         "type": "User Revision",
         "ref": "2026-10-08"
+      },
+      {
+        "type": "User Revision",
+        "ref": "2026-12-15 EXCEPT 題幹辨識與選項取捨"
       }
     ],
     "status": "草稿",
@@ -20862,57 +20870,51 @@
         "date": "2026-12-15",
         "by": "tutor",
         "summary": "家教提案（待確認）"
+      },
+      {
+        "date": "2026-12-15",
+        "by": "user",
+        "summary": "接受提案 01-20261215-except-057",
+        "before": {
+          "title": "Must Be False（必然為假）",
+          "summary": "找與題文不能同時為真的選項；未獲支持或推論不合法，都不等於必然為假。",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "辨識: 題問要求找不能與題文同時為真的選項。線索：must be false、cannot be true、could be true EXCEPT；LEAST compatible、violates principle 仍須依完整問句確認，原則題按原則要求檢查行為。"
+            },
+            {
+              "type": "p",
+              "text": "規則: R1 逐項問：「題文與這個選項能否同時成立？」只要能找到一種同時成立的情況，就不是必然為假；正解須與給定資訊或其必然結果衝突。"
+            },
+            {
+              "type": "p",
+              "text": "R2 兩種檢查形式：(1) Contradict a conditional; (2) Contradict an inference。條件 P → Q 的違反情況是 P 成立且 Q 不成立；只有非 Q，尚未確認 P，並不構成違反。"
+            },
+            {
+              "type": "p",
+              "text": "R3 Contradict a conditional：找適用條件已成立、行為卻不符合要求的案例 (Trigger happens, Outcome doesn't)。「應該如何做」不表示現實中的人必定遵守，須區分規範違反與事實矛盾。"
+            },
+            {
+              "type": "p",
+              "text": "陷阱: T1 資訊不足、超出題文範圍或未獲支持，都不等於必然為假。逆命題、反命題雖不能由原條件推出，仍須核對其他資訊，才能判斷是否必然為假。"
+            },
+            {
+              "type": "p",
+              "text": "T2 could be true EXCEPT：必然為真的選項也屬於可以為真，應排除；仍可能為真的選項亦排除，留下不可能為真的一項。"
+            },
+            {
+              "type": "p",
+              "text": "教材統計: 推理結構：條件邏輯（Conditional Logic）90%；比較（Comparison）5%；因果（Causation）5%。誘答：未受排除（Unopposed）38%；超出範圍（Out of Scope）25%；得到支持（Supported）21%；逆命題／反命題（Reversal／Negation）8%；程度太弱（Too Weak）8%。"
+            }
+          ]
+        }
       }
     ],
     "client_request_id": "00-20261004-inf-v5-05",
-    "updated_at": "2026-12-16T05:23:59.836Z",
-    "updated_by": "tutor",
-    "proposals": [
-      {
-        "request_id": "01-20261215-except-057",
-        "date": "2026-12-15",
-        "blocks": [
-          {
-            "type": "p",
-            "label": "辨識",
-            "text": "題問要求找不能與題文同時為真的選項。線索：must be false、cannot be true、could be true EXCEPT；LEAST compatible、violates principle 仍須依完整問句確認，原則題按原則要求檢查行為。"
-          },
-          {
-            "type": "p",
-            "label": "規則",
-            "text": "R1 逐項問：「題文與這個選項能否同時成立？」只要能找到一種同時成立的情況，就不是必然為假；正解須與給定資訊或其必然結果衝突。"
-          },
-          {
-            "type": "p",
-            "text": "R2 兩種檢查形式：(1) Contradict a conditional; (2) Contradict an inference。條件 P → Q 的違反情況是 P 成立且 Q 不成立；只有非 Q，尚未確認 P，並不構成違反。"
-          },
-          {
-            "type": "p",
-            "text": "R3 Contradict a conditional：找適用條件已成立、行為卻不符合要求的案例 (Trigger happens, Outcome doesn't)。「應該如何做」不表示現實中的人必定遵守，須區分規範違反與事實矛盾。"
-          },
-          {
-            "type": "p",
-            "label": "陷阱",
-            "text": "T1 資訊不足、超出題文範圍或未獲支持，都不等於必然為假。逆命題、反命題雖不能由原條件推出，仍須核對其他資訊，才能判斷是否必然為假。"
-          },
-          {
-            "type": "p",
-            "text": "T2 Could be true EXCEPT ＝ Must be false（必然為假）。問：「這個選項能和題文同時成立嗎？」能舉出一種同時成立的情況 → 刪。與題文矛盾，無法同時成立 → 選。"
-          },
-          {
-            "type": "p",
-            "label": "教材統計",
-            "text": "推理結構：條件邏輯（Conditional Logic）90%；比較（Comparison）5%；因果（Causation）5%。誘答：未受排除（Unopposed）38%；超出範圍（Out of Scope）25%；得到支持（Supported）21%；逆命題／反命題（Reversal／Negation）8%；程度太弱（Too Weak）8%。"
-          }
-        ],
-        "source_refs": [
-          {
-            "type": "User Revision",
-            "ref": "2026-12-15 EXCEPT 題幹辨識與選項取捨"
-          }
-        ]
-      }
-    ]
+    "updated_at": "2026-12-16T05:25:38.393Z",
+    "updated_by": "user",
+    "proposals": []
   },
   {
     "section_id": "OL-058",
