@@ -793,13 +793,26 @@
     "blocks": [
       {
         "type": "p",
-        "text": "推論家族（Inference Family）由題文提供的資訊判斷選項。先讀題問，確認支持門檻、真假方向或雙方立場；題型名稱不能取代完整問句。",
-        "label": "辨識"
+        "label": "辨識",
+        "text": "推論家族（Inference Family）由題文提供的資訊判斷選項。先讀題問，確認支持門檻、真假方向或雙方立場；題型名稱不能取代完整問句。"
       },
       {
         "type": "p",
-        "text": "S1 相關陳述（Related Statements）：找彼此可以連接、重疊、比較或共同限制答案的資訊。",
-        "label": "判斷步驟"
+        "label": "EXCEPT 辨識",
+        "text": "① Could be true EXCEPT ＝ Must be false（不可能為真）。找與題文矛盾者。"
+      },
+      {
+        "type": "p",
+        "text": "② Must be true EXCEPT ＝ Could be false（不一定為真）。找題文無法保證者。"
+      },
+      {
+        "type": "p",
+        "text": "同一選項若可真可假，① 刪，② 選。"
+      },
+      {
+        "type": "p",
+        "label": "判斷步驟",
+        "text": "S1 相關陳述（Related Statements）：找彼此可以連接、重疊、比較或共同限制答案的資訊。"
       },
       {
         "type": "p",
@@ -850,6 +863,10 @@
       {
         "type": "User Revision",
         "ref": "2026-10-07 使用者確認之推論家族整併；沿用現行大綱的教材與教學解析，基準 repo f51e1a3。"
+      },
+      {
+        "type": "User Revision",
+        "ref": "2026-12-15 EXCEPT 題幹辨識與選項取捨"
       }
     ],
     "status": "草稿",
@@ -1407,9 +1424,46 @@
         "date": "2026-10-11",
         "by": "tutor",
         "summary": "移動節"
+      },
+      {
+        "date": "2026-12-15",
+        "by": "tutor",
+        "summary": "家教更新 01-20261215-except-004",
+        "before": {
+          "title": "Inference Family（推論家族）",
+          "summary": "先讀題問，以題文資訊判斷選項；共用流程為相關陳述、推理結構、預想答案、比對選項。",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "推論家族（Inference Family）由題文提供的資訊判斷選項。先讀題問，確認支持門檻、真假方向或雙方立場；題型名稱不能取代完整問句。",
+              "label": "辨識"
+            },
+            {
+              "type": "p",
+              "text": "S1 相關陳述（Related Statements）：找彼此可以連接、重疊、比較或共同限制答案的資訊。",
+              "label": "判斷步驟"
+            },
+            {
+              "type": "p",
+              "text": "S2 推理結構（Reasoning Structure）：需要連接資訊時，辨認條件、量詞、數值、比較或因果關係，套用相應規則；對話題核對兩人是否在談同一命題。"
+            },
+            {
+              "type": "p",
+              "text": "S3 預想答案（Anticipate）：預想題文能支持或排除的內容，或雙方的共同點與爭點；保留原有範圍與程度，不要求猜中選項原句。"
+            },
+            {
+              "type": "p",
+              "text": "S4 比對選項（Answers）：依題問核對支持程度、必然性、相容性或雙方立場；檢查新增關係、方向反轉、否定位置與程度跳躍。各題型的具體判準見對應小節。"
+            },
+            {
+              "type": "p",
+              "text": "條件翻譯、逆否與串接見「推理結構 → 條件」；比較與因果見相應子節；量詞與數值推論見「必然為真 → 量詞與數值推論」。共用誘答見「排除誘答」。"
+            }
+          ]
+        }
       }
     ],
-    "updated_at": "2026-10-12T04:59:47.967Z",
+    "updated_at": "2026-12-16T05:23:59.811Z",
     "updated_by": "tutor"
   },
   {
@@ -20118,13 +20172,13 @@
     "blocks": [
       {
         "type": "p",
-        "text": "題問要求由題文資訊推出必然成立的內容。線索：must be true、properly inferred、follows logically；can be inferred、can be concluded 等仍須依完整問句確認門檻。",
-        "label": "辨識"
+        "label": "辨識",
+        "text": "題問要求由題文資訊推出必然成立的內容。線索：must be true、properly inferred、follows logically；can be inferred、can be concluded 等仍須依完整問句確認門檻。"
       },
       {
         "type": "p",
-        "text": "R1 接受題文給定資訊為真，逐項問：「題文全部成立時，這個選項還有可能是假嗎？」只要能提出一種符合題文卻使選項為假的情況，就未達必然為真的門檻。",
-        "label": "規則"
+        "label": "規則",
+        "text": "R1 接受題文給定資訊為真，逐項問：「題文全部成立時，這個選項還有可能是假嗎？」只要能提出一種符合題文卻使選項為假的情況，就未達必然為真的門檻。"
       },
       {
         "type": "p",
@@ -20132,8 +20186,12 @@
       },
       {
         "type": "p",
-        "text": "僅與題文相容、較合理或較受支持，仍不足以保證為真。需要另加題文未提供的事實或關係才能成立的選項，應排除。",
-        "label": "陷阱"
+        "label": "陷阱",
+        "text": "T1 僅與題文相容、較合理或較受支持，仍不足以保證為真。需要另加題文未提供的事實或關係才能成立的選項，應排除。"
+      },
+      {
+        "type": "p",
+        "text": "T2 Must be true EXCEPT ＝ Could be false（可能為假）。問：「題文全部成立時，這個選項還可能是假的嗎？」能舉出一個反例 → 選。題文保證選項為真 → 刪。"
       },
       {
         "type": "p",
@@ -20152,13 +20210,52 @@
       {
         "type": "User Revision",
         "ref": "2026-10-07 使用者確認之推論家族整併；沿用現行大綱的教材與教學解析，基準 repo f51e1a3。"
+      },
+      {
+        "type": "User Revision",
+        "ref": "2026-12-15 EXCEPT 題幹辨識與選項取捨"
       }
     ],
     "status": "草稿",
     "protected": false,
-    "revisions": [],
+    "revisions": [
+      {
+        "date": "2026-12-15",
+        "by": "tutor",
+        "summary": "家教更新 01-20261215-except-055",
+        "before": {
+          "title": "Must Be True（必然為真）",
+          "summary": "題文全部為真時，正解不能為假；能提出符合題文卻使選項為假的情況，就排除。",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "題問要求由題文資訊推出必然成立的內容。線索：must be true、properly inferred、follows logically；can be inferred、can be concluded 等仍須依完整問句確認門檻。",
+              "label": "辨識"
+            },
+            {
+              "type": "p",
+              "text": "R1 接受題文給定資訊為真，逐項問：「題文全部成立時，這個選項還有可能是假嗎？」只要能提出一種符合題文卻使選項為假的情況，就未達必然為真的門檻。",
+              "label": "規則"
+            },
+            {
+              "type": "p",
+              "text": "R2 必然性作用於整個命題，不表示命題中的事件必然發生。題文若保證「某結果可能發生」，使用 can result in 的命題也可必然為真；不能只因看到 can 就排除。"
+            },
+            {
+              "type": "p",
+              "text": "僅與題文相容、較合理或較受支持，仍不足以保證為真。需要另加題文未提供的事實或關係才能成立的選項，應排除。",
+              "label": "陷阱"
+            },
+            {
+              "type": "p",
+              "text": "條件串接、觸發規則與排除其他可能，見下方「條件推論」；集合重疊、群體大小、平均值與比例，見「量詞與數值推論」；三個影片例題見「官方例題檢核」。"
+            }
+          ]
+        }
+      }
+    ],
     "client_request_id": "00-20261004-inf-v5-03",
-    "updated_at": "2026-10-08T14:39:33.201Z",
+    "updated_at": "2026-12-16T05:23:59.822Z",
     "updated_by": "tutor"
   },
   {
@@ -20760,10 +20857,62 @@
     ],
     "status": "草稿",
     "protected": true,
-    "revisions": [],
+    "revisions": [
+      {
+        "date": "2026-12-15",
+        "by": "tutor",
+        "summary": "家教提案（待確認）"
+      }
+    ],
     "client_request_id": "00-20261004-inf-v5-05",
-    "updated_at": "2026-10-08T14:47:46.113Z",
-    "updated_by": "user"
+    "updated_at": "2026-12-16T05:23:59.836Z",
+    "updated_by": "tutor",
+    "proposals": [
+      {
+        "request_id": "01-20261215-except-057",
+        "date": "2026-12-15",
+        "blocks": [
+          {
+            "type": "p",
+            "label": "辨識",
+            "text": "題問要求找不能與題文同時為真的選項。線索：must be false、cannot be true、could be true EXCEPT；LEAST compatible、violates principle 仍須依完整問句確認，原則題按原則要求檢查行為。"
+          },
+          {
+            "type": "p",
+            "label": "規則",
+            "text": "R1 逐項問：「題文與這個選項能否同時成立？」只要能找到一種同時成立的情況，就不是必然為假；正解須與給定資訊或其必然結果衝突。"
+          },
+          {
+            "type": "p",
+            "text": "R2 兩種檢查形式：(1) Contradict a conditional; (2) Contradict an inference。條件 P → Q 的違反情況是 P 成立且 Q 不成立；只有非 Q，尚未確認 P，並不構成違反。"
+          },
+          {
+            "type": "p",
+            "text": "R3 Contradict a conditional：找適用條件已成立、行為卻不符合要求的案例 (Trigger happens, Outcome doesn't)。「應該如何做」不表示現實中的人必定遵守，須區分規範違反與事實矛盾。"
+          },
+          {
+            "type": "p",
+            "label": "陷阱",
+            "text": "T1 資訊不足、超出題文範圍或未獲支持，都不等於必然為假。逆命題、反命題雖不能由原條件推出，仍須核對其他資訊，才能判斷是否必然為假。"
+          },
+          {
+            "type": "p",
+            "text": "T2 Could be true EXCEPT ＝ Must be false（必然為假）。問：「這個選項能和題文同時成立嗎？」能舉出一種同時成立的情況 → 刪。與題文矛盾，無法同時成立 → 選。"
+          },
+          {
+            "type": "p",
+            "label": "教材統計",
+            "text": "推理結構：條件邏輯（Conditional Logic）90%；比較（Comparison）5%；因果（Causation）5%。誘答：未受排除（Unopposed）38%；超出範圍（Out of Scope）25%；得到支持（Supported）21%；逆命題／反命題（Reversal／Negation）8%；程度太弱（Too Weak）8%。"
+          }
+        ],
+        "source_refs": [
+          {
+            "type": "User Revision",
+            "ref": "2026-12-15 EXCEPT 題幹辨識與選項取捨"
+          }
+        ]
+      }
+    ]
   },
   {
     "section_id": "OL-058",
