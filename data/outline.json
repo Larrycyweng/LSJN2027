@@ -793,26 +793,19 @@
     "blocks": [
       {
         "type": "p",
-        "label": "辨識",
-        "text": "推論家族（Inference Family）由題文提供的資訊判斷選項。先讀題問，確認支持門檻、真假方向或雙方立場；題型名稱不能取代完整問句。"
+        "text": "辨識: 推論家族（Inference Family）由題文提供的資訊判斷選項。先讀題問，確認支持門檻、真假方向或雙方立場；題型名稱不能取代完整問句。"
       },
       {
         "type": "p",
-        "label": "EXCEPT 辨識",
-        "text": "① Could be true EXCEPT ＝ Must be false（不可能為真）。找與題文矛盾者。"
+        "text": "EXCEPT 辨識: ① Could be true EXCEPT ＝ Must be false（必然為假）。找矛盾。若選項為真，則題文不成立。"
       },
       {
         "type": "p",
-        "text": "② Must be true EXCEPT ＝ Could be false（不一定為真）。找題文無法保證者。"
+        "text": "② Must be true EXCEPT ＝ Could be false（可能為假）。找反例。否定選項後（Negation），題文仍可成立。"
       },
       {
         "type": "p",
-        "text": "同一選項若可真可假，① 刪，② 選。"
-      },
-      {
-        "type": "p",
-        "label": "判斷步驟",
-        "text": "S1 相關陳述（Related Statements）：找彼此可以連接、重疊、比較或共同限制答案的資訊。"
+        "text": "判斷步驟: S1 相關陳述（Related Statements）：找彼此可以連接、重疊、比較或共同限制答案的資訊。"
       },
       {
         "type": "p",
@@ -867,10 +860,14 @@
       {
         "type": "User Revision",
         "ref": "2026-12-15 EXCEPT 題幹辨識與選項取捨"
+      },
+      {
+        "type": "User Revision",
+        "ref": "2026-12-17"
       }
     ],
     "status": "草稿",
-    "protected": false,
+    "protected": true,
     "revisions": [
       {
         "date": "2026-09-22",
@@ -1461,10 +1458,60 @@
             }
           ]
         }
+      },
+      {
+        "date": "2026-12-17",
+        "by": "user",
+        "summary": "使用者編輯",
+        "before": {
+          "title": "Inference Family（推論家族）",
+          "summary": "先讀題問，以題文資訊判斷選項；共用流程為相關陳述、推理結構、預想答案、比對選項。",
+          "blocks": [
+            {
+              "type": "p",
+              "label": "辨識",
+              "text": "推論家族（Inference Family）由題文提供的資訊判斷選項。先讀題問，確認支持門檻、真假方向或雙方立場；題型名稱不能取代完整問句。"
+            },
+            {
+              "type": "p",
+              "label": "EXCEPT 辨識",
+              "text": "① Could be true EXCEPT ＝ Must be false（不可能為真）。找與題文矛盾者。"
+            },
+            {
+              "type": "p",
+              "text": "② Must be true EXCEPT ＝ Could be false（不一定為真）。找題文無法保證者。"
+            },
+            {
+              "type": "p",
+              "text": "同一選項若可真可假，① 刪，② 選。"
+            },
+            {
+              "type": "p",
+              "label": "判斷步驟",
+              "text": "S1 相關陳述（Related Statements）：找彼此可以連接、重疊、比較或共同限制答案的資訊。"
+            },
+            {
+              "type": "p",
+              "text": "S2 推理結構（Reasoning Structure）：需要連接資訊時，辨認條件、量詞、數值、比較或因果關係，套用相應規則；對話題核對兩人是否在談同一命題。"
+            },
+            {
+              "type": "p",
+              "text": "S3 預想答案（Anticipate）：預想題文能支持或排除的內容，或雙方的共同點與爭點；保留原有範圍與程度，不要求猜中選項原句。"
+            },
+            {
+              "type": "p",
+              "text": "S4 比對選項（Answers）：依題問核對支持程度、必然性、相容性或雙方立場；檢查新增關係、方向反轉、否定位置與程度跳躍。各題型的具體判準見對應小節。"
+            },
+            {
+              "type": "p",
+              "text": "條件翻譯、逆否與串接見「推理結構 → 條件」；比較與因果見相應子節；量詞與數值推論見「必然為真 → 量詞與數值推論」。共用誘答見「排除誘答」。"
+            }
+          ]
+        }
       }
     ],
-    "updated_at": "2026-12-16T05:23:59.811Z",
-    "updated_by": "tutor"
+    "updated_at": "2026-12-17T17:51:06.999Z",
+    "updated_by": "user"
   },
   {
     "section_id": "OL-005",
