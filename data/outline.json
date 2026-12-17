@@ -20070,74 +20070,35 @@
     "blocks": [
       {
         "type": "p",
-        "text": "Some、Most、All、Few，以及百分比、平均值、不等式等資訊，可能保證集合重疊、群體大小或數值關係。保留原句的母群、量詞與範圍。",
-        "label": "辨識"
+        "label": "辨識",
+        "text": "題問要求找不能與題文同時為真的選項。線索：must be false、cannot be true、could be true EXCEPT。LEAST compatible 須依完整問句確認。若要求比較與實驗結果的相容程度，假設選項為真，找出使實際結果最出乎意料（most surprising）的選項，不要求邏輯上不可能（impossible）。violates principle 按原則要求檢查行為。"
       },
       {
         "type": "p",
-        "text": "教材列出的四種量詞組合：",
-        "label": "集合推論"
-      },
-      {
-        "type": "ul",
-        "items": [
-          "Most A's are B + Most A's are C → Some B are C。兩個 most 必須談同一母群 A。",
-          "All A's are B + Some A's are C → Some B are C。",
-          "Most A's are B + All B's are C → Most A's are C。",
-          "Most A's are B + Most B's are not A → More B's than A's。"
-        ]
+        "label": "規則",
+        "text": "R1 逐項問：「題文與這個選項能否同時成立？」只要能找到一種同時成立的情況，就不是必然為假；正解須與給定資訊或其必然結果衝突。"
       },
       {
         "type": "p",
-        "text": "數值例子逐項核對：",
-        "label": "數值推論"
-      },
-      {
-        "type": "ul",
-        "items": [
-          "不等式：x > y 且 y > z → x > z。",
-          "平均值：整體平均為 160；若整體由兩個非空子群組成，其中一群平均為 152，另一群平均便須高於 160。",
-          "比例：目前租金高於五年前，而租金占薪資的比例相同，因此目前薪資也必須高於五年前。"
-        ]
+        "text": "R2 兩種檢查形式：(1) Contradict a conditional; (2) Contradict an inference。條件 P → Q 的違反情況是 P 成立且 Q 不成立；只有非 Q，尚未確認 P，並不構成違反。"
       },
       {
         "type": "p",
-        "text": "先確認哪些前提保證這項關係；不能只因選項語氣較弱，就認定它必然成立。",
-        "label": "檢查"
+        "text": "R3 Contradict a conditional：找適用條件已成立、行為卻不符合要求的案例 (Trigger happens, Outcome doesn't)。「應該如何做」不表示現實中的人必定遵守，須區分規範違反與事實矛盾。"
       },
       {
         "type": "p",
-        "label": "量詞否定",
-        "text": "先固定母群，否定整個命題。Some 表示至少一個，容許全部。以下左為原命題，右為邏輯否定。"
-      },
-      {
-        "type": "ul",
-        "items": [
-          "All A are B ｜ Some A are not B",
-          "Some A are B ｜ No A are B",
-          "Some A are not B ｜ All A are B",
-          "No A are B ｜ Some A are B"
-        ]
+        "label": "陷阱",
+        "text": "T1 資訊不足、超出題文範圍或未獲支持，都不等於必然為假。逆命題、反命題雖不能由原條件推出，仍須核對其他資訊，才能判斷是否必然為假。"
       },
       {
         "type": "p",
-        "label": "半數邊界",
-        "text": "固定母群與述語，只改比例範圍。恰好一半必須落在原命題與否定命題其中一邊。"
-      },
-      {
-        "type": "ul",
-        "items": [
-          "Most / more than half（> 50%）｜ at most half / no more than half（≤ 50%）",
-          "At least half / no less than half（≥ 50%）｜ less than half / fewer than half（< 50%）",
-          "Less than half / fewer than half（< 50%）｜ at least half（≥ 50%）",
-          "At most half / no more than half（≤ 50%）｜ more than half（> 50%）",
-          "Exactly half（= 50%）｜ less than half or more than half（≠ 50%）"
-        ]
+        "text": "T2 Could be true EXCEPT ＝ Must be false（必然為假）。找矛盾。假設選項為真，題文是否仍可成立？可以 → 刪。不可以 → 選。"
       },
       {
         "type": "p",
-        "label": "檢查",
-        "text": "Fewer than half applied 的否定為 At least half applied。保留 applied，避免同時改動量詞與述語。"
+        "label": "教材統計",
+        "text": "推理結構：條件邏輯（Conditional Logic）90%；比較（Comparison）5%；因果（Causation）5%。誘答：未受排除（Unopposed）38%；超出範圍（Out of Scope）25%；得到支持（Supported）21%；逆命題／反命題（Reversal／Negation）8%；程度太弱（Too Weak）8%。"
       }
     ],
     "source_refs": [
@@ -20200,10 +20161,92 @@
             }
           ]
         }
+      },
+      {
+        "date": "2026-12-16",
+        "by": "tutor",
+        "summary": "家教更新 03-20261216-o053-recognition",
+        "before": {
+          "title": "量詞與數值推論（Quantified / Mathematical Inferences）",
+          "summary": "檢查量詞所保證的集合關係，以及不等式、平均值和比例的必然結果。",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Some、Most、All、Few，以及百分比、平均值、不等式等資訊，可能保證集合重疊、群體大小或數值關係。保留原句的母群、量詞與範圍。",
+              "label": "辨識"
+            },
+            {
+              "type": "p",
+              "text": "教材列出的四種量詞組合：",
+              "label": "集合推論"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Most A's are B + Most A's are C → Some B are C。兩個 most 必須談同一母群 A。",
+                "All A's are B + Some A's are C → Some B are C。",
+                "Most A's are B + All B's are C → Most A's are C。",
+                "Most A's are B + Most B's are not A → More B's than A's。"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "數值例子逐項核對：",
+              "label": "數值推論"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "不等式：x > y 且 y > z → x > z。",
+                "平均值：整體平均為 160；若整體由兩個非空子群組成，其中一群平均為 152，另一群平均便須高於 160。",
+                "比例：目前租金高於五年前，而租金占薪資的比例相同，因此目前薪資也必須高於五年前。"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "先確認哪些前提保證這項關係；不能只因選項語氣較弱，就認定它必然成立。",
+              "label": "檢查"
+            },
+            {
+              "type": "p",
+              "label": "量詞否定",
+              "text": "先固定母群，否定整個命題。Some 表示至少一個，容許全部。以下左為原命題，右為邏輯否定。"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "All A are B ｜ Some A are not B",
+                "Some A are B ｜ No A are B",
+                "Some A are not B ｜ All A are B",
+                "No A are B ｜ Some A are B"
+              ]
+            },
+            {
+              "type": "p",
+              "label": "半數邊界",
+              "text": "固定母群與述語，只改比例範圍。恰好一半必須落在原命題與否定命題其中一邊。"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Most / more than half（> 50%）｜ at most half / no more than half（≤ 50%）",
+                "At least half / no less than half（≥ 50%）｜ less than half / fewer than half（< 50%）",
+                "Less than half / fewer than half（< 50%）｜ at least half（≥ 50%）",
+                "At most half / no more than half（≤ 50%）｜ more than half（> 50%）",
+                "Exactly half（= 50%）｜ less than half or more than half（≠ 50%）"
+              ]
+            },
+            {
+              "type": "p",
+              "label": "檢查",
+              "text": "Fewer than half applied 的否定為 At least half applied。保留 applied，避免同時改動量詞與述語。"
+            }
+          ]
+        }
       }
     ],
     "client_request_id": "00-20261004-inf-v2-05",
-    "updated_at": "2026-12-16T07:47:45.258Z",
+    "updated_at": "2026-12-17T07:55:06.022Z",
     "updated_by": "tutor"
   },
   {
