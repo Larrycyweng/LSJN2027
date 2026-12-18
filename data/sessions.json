@@ -1745,5 +1745,26 @@
     "client_request_id": "03-20261216-session-pm-drill",
     "created_at": "2026-12-17T07:55:06.000Z",
     "updated_at": "2026-12-17T07:55:06.000Z"
+  },
+  {
+    "session_id": "S-20261217-01",
+    "week_label": "第13週",
+    "phase": "第二階段",
+    "material_source": "PT113 S3、The LSAT Trainer 2013、原創短練",
+    "lr_minutes": null,
+    "rc_minutes": null,
+    "review_minutes": null,
+    "focus_skill": "LR隔夜複測、條件式否定、推論強度、NA、Strengthen EXCEPT及Inference",
+    "completion": "是",
+    "attention": "",
+    "fatigue": "",
+    "sleep_hours": null,
+    "notes": "本人確認全日80分鐘，合併早午晚，不重複計時。早課PT113 S3 Q1/Q13 Review。午間LEAST compatible、條件式否定、量詞及NA/SA。晚間不限時混合LR五題，首答共645秒。Q1 C中170秒重讀2正解A，盲審考慮B；Q2 E高117秒重讀1正確；Q3 B高92秒重讀1正確；Q4 A或D低166秒重讀1盲審D正解A；Q5 A高100秒重讀1盲審B正解D。首答兩對兩錯一未決。原創與官方分列，不估分。",
+    "session_date": "2026-12-17",
+    "mode": "練習",
+    "effective_minutes": 80,
+    "client_request_id": "01-20261217-lr-full-s1",
+    "created_at": "2026-12-18T20:21:35.157Z",
+    "updated_at": "2026-12-18T20:21:35.157Z"
   }
 ]
