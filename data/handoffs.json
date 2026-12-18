@@ -999,5 +999,18 @@
     "client_request_id": "03-20261216-handoff-final",
     "created_at": "2026-12-17T07:55:06.011Z",
     "updated_at": "2026-12-17T07:55:06.011Z"
+  },
+  {
+    "handoff_id": "HO-078",
+    "session_id": "",
+    "taught": "條件式否定、推論強度、必要假設、替代原因及題幹推論方向。",
+    "observed": "Q5本人確認誤讀properly inferred為principles而啟動SA程序。條件式否定及LEAST compatible仍需獨立驗證。Q1與Q4盲審未解決。",
+    "open_questions": "疲勞與題幹誤讀的關係、條件式否定的獨立掌握、Q2官方題號待確認。詳見12/17全日交接。",
+    "date": "2026-12-17",
+    "stopped_at": "早午晚均完成，晚間五題已檢討，全日80分鐘。",
+    "next_task": "12/18由隔夜Review開始，接續週五RC訓練。安排不同背景延遲複測。",
+    "client_request_id": "01-20261217-lr-full-h1",
+    "created_at": "2026-12-18T20:21:35.175Z",
+    "updated_at": "2026-12-18T20:21:35.175Z"
   }
 ]
