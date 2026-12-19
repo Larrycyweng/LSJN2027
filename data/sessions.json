@@ -1766,5 +1766,26 @@
     "client_request_id": "01-20261217-lr-full-s1",
     "created_at": "2026-12-18T20:22:45.482Z",
     "updated_at": "2026-12-18T20:22:45.482Z"
+  },
+  {
+    "session_id": "S-20261218-01",
+    "week_label": "第13週",
+    "phase": "第二階段",
+    "material_source": "The LSAT Trainer 2013、PT107 S2 P1、Master Outline、家教原創概念練習",
+    "lr_minutes": null,
+    "rc_minutes": null,
+    "review_minutes": null,
+    "focus_skill": "MBT／SA／NA概念區辨、RC Opinion、Organization、Detail EXCEPT、Attribution、Sentence Parsing、Semantic Integration",
+    "completion": "",
+    "attention": "",
+    "fatigue": "",
+    "sleep_hours": null,
+    "notes": "本人確認12/18全天有效學習90分鐘，合併一筆。早課完成題幹辨識及NA概念區辨，部分經提示，獨立移轉待驗。午間原創RC三題撤回，不計分不診斷。晚間PT107 S2 P1（舊PT29 S2 P1）首答B,D,D,B,A,D,E。Q1–6依Trainer第514頁解析為B,D,D,B,A,E，首答5/6；Q7改述題E未核，不計分。七題閱讀選項及作答15分鐘已包含於90分鐘，文章閱讀時間另待核對。Q2回讀、Q5猶豫，已取得盲審理由。Q6誤選D，正解E，本人確認片語理解不完整及忽略作者限定。完成提示後句法近距離移轉。非正式計時，不估分。",
+    "session_date": "2026-12-18",
+    "mode": "混合練習",
+    "effective_minutes": 90,
+    "client_request_id": "LSJN2027-20261218-full-session-90-v1",
+    "created_at": "2026-12-19T08:25:37.648Z",
+    "updated_at": "2026-12-19T08:25:37.648Z"
   }
 ]
