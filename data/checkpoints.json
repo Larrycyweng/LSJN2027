@@ -20,12 +20,12 @@
     "core_question": "兩科基礎能否移轉到陌生官方題？",
     "required_evidence": "任務辨認、預測、選項排除、理由品質、盲審及延遲複測。",
     "threshold": "陌生官方題約80%且理由正確；基礎錯誤不再重複。",
-    "checkpoint_status": "已排定",
-    "checkpoint_decision": "",
-    "decision_date": "",
+    "checkpoint_status": "已完成",
+    "checkpoint_decision": "尚未驗證",
+    "decision_date": "2026-12-19",
     "evidence_summary": "",
     "repair_action": "針對失敗層級安排七天基礎修復銜接。",
-    "updated_at": "2026-09-20T20:00:00Z"
+    "updated_at": "2026-12-19T08:27:10.515Z"
   },
   {
     "checkpoint_id": "CP3",
