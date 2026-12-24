@@ -1787,5 +1787,25 @@
     "client_request_id": "LSJN2027-20261218-full-session-90-v1",
     "created_at": "2026-12-19T08:25:37.648Z",
     "updated_at": "2026-12-19T08:25:37.648Z"
+  },
+  {
+    "session_id": "S-20261220-01",
+    "session_date": "2026-12-20",
+    "week_label": "第14週",
+    "phase": "第二階段",
+    "mode": "測驗",
+    "effective_minutes": 180,
+    "material_source": "LSAT Lab",
+    "lr_minutes": null,
+    "rc_minutes": null,
+    "review_minutes": null,
+    "focus_skill": "",
+    "completion": "",
+    "attention": "",
+    "fatigue": "",
+    "sleep_hours": null,
+    "notes": "",
+    "created_at": "2026-12-24T07:37:16.470Z",
+    "updated_at": "2026-12-24T07:37:16.470Z"
   }
 ]
